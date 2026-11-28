@@ -259,6 +259,7 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--next-
 .correo { font-family: var(--font-mono); font-size: 1rem; background: var(--surface); border: 1px solid var(--line); padding: 10px 14px; border-radius: 4px; user-select: all; overflow-wrap: anywhere; }
 .copiar { cursor: pointer; font: inherit; font-weight: 600; color: var(--accent); background: transparent; border: 2px solid var(--accent); border-radius: 6px; min-height: 44px; padding: 8px 16px; }
 .copiar:hover { background: var(--ok-bg); }
+a.copiar { display: inline-flex; align-items: center; text-decoration: none; }
 .instalar { display: flex; flex-direction: column; margin-top: 8px; }
 .instalar > div { padding-block: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
 .instalar p { color: var(--muted); }
@@ -652,6 +653,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
           <div class="contacto">
             <span class="correo" id="correo">contacto@appclub.net.ar</span>
             <button type="button" class="copiar" id="copiar">Copiar correo</button>
+            <a class="copiar" href="https://wa.me/5493585616913?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20appClub." target="_blank" rel="noopener">Escribir por WhatsApp</a>
             <span class="nota" id="copiado" role="status" aria-live="polite"></span>
           </div>
         </div>
