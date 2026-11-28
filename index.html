@@ -260,6 +260,10 @@ code { font-family: var(--font-mono); font-size: 0.88em; background: var(--next-
 .copiar { cursor: pointer; font: inherit; font-weight: 600; color: var(--accent); background: transparent; border: 2px solid var(--accent); border-radius: 6px; min-height: 44px; padding: 8px 16px; }
 .copiar:hover { background: var(--ok-bg); }
 a.copiar { display: inline-flex; align-items: center; text-decoration: none; }
+.wa-flotante { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 6; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25D366; color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.25); transition: transform .15s; }
+.wa-flotante:hover { transform: scale(1.06); }
+.wa-flotante:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media print { .wa-flotante { display: none; } }
 .instalar { display: flex; flex-direction: column; margin-top: 8px; }
 .instalar > div { padding-block: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
 .instalar p { color: var(--muted); }
@@ -703,6 +707,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
       </div>
     </section>
   </main>
+  <a class="wa-flotante" href="https://wa.me/5493585616913?text=Hola%2C%20quiero%20saber%20m%C3%A1s%20sobre%20appClub." target="_blank" rel="noopener" aria-label="Escribir a appClub por WhatsApp" title="Escribir a appClub por WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16.04 3C9 3 3.3 8.68 3.3 15.7c0 2.24.59 4.43 1.7 6.36L3.2 28.8l6.92-1.8a12.7 12.7 0 0 0 5.92 1.5h.01c7.03 0 12.75-5.69 12.75-12.7C28.8 8.68 23.07 3 16.04 3Zm0 23.36h-.01a10.6 10.6 0 0 1-5.4-1.47l-.39-.23-4.1 1.07 1.1-3.98-.26-.41a10.5 10.5 0 0 1-1.62-5.63c0-5.84 4.77-10.6 10.69-10.6 5.88 0 10.66 4.76 10.66 10.6 0 5.86-4.78 10.65-10.67 10.65Zm5.85-7.95c-.32-.16-1.9-.93-2.19-1.04-.3-.1-.51-.16-.72.16-.21.32-.83 1.04-1.02 1.25-.19.21-.37.24-.7.08-.32-.16-1.35-.5-2.57-1.58-.95-.84-1.6-1.88-1.78-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.44 5.47 4.83.77.33 1.36.52 1.83.67.77.24 1.47.21 2.02.13.62-.09 1.9-.77 2.17-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z"/></svg></a>
 
   <footer>
     <span class="pie-marca"><svg class="logo" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="l-sq" width="120" height="120" rx="28"/><path class="l-c" d="M80 38 H48 A12 12 0 0 0 36 50 V70 A12 12 0 0 0 48 82 H80"/><circle class="l-pt" cx="76" cy="60" r="6.5"/></svg><span>appClub · hecha en Río Cuarto, Córdoba</span></span>
