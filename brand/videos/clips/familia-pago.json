@@ -1,0 +1,190 @@
+{
+  "issue": "appcarc-backend#499",
+  "etiqueta": "Pagos en familia",
+  "voz": "familia-pago.mp3",
+  "portada_s": 13,
+  "recorte": [
+    1220,
+    2470,
+    0,
+    110
+  ],
+  "guion": "En app club, una sola cuenta alcanza para toda la familia. Martín entra con su usuario y elige como quién entrar: él, Lucas o Sofía. En \"Deudas y pagos\" ve su cuota del mes y, debajo, lo que le falta pagar a cada hijo de la temporada de esquí. El descuento por hermanos ya está aplicado. Suma lo que quiere pagar y lo paga todo junto, en un solo paso, con Mercado Pago. Sin cuentas aparte, sin transferencias sueltas y sin mandar comprobantes: el pago queda registrado en el club. Probá la demo con tu comisión. Más info en app club punto net punto ar.",
+  "tramos": [
+    {
+      "tipo": "src",
+      "archivo": "familia-pago.mp4",
+      "ini": 18.3,
+      "fin": 20.85,
+      "dur": 2.2,
+      "texto": "Una sola cuenta para toda la familia"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago.mp4",
+      "ini": 49.9,
+      "fin": 51.45,
+      "dur": 1.65,
+      "texto": "Una sola cuenta para toda la familia"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago.mp4",
+      "ini": 51.7,
+      "fin": 55.4,
+      "dur": 4.6,
+      "texto": "Elige como quién entrar: él, Lucas o Sofía"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago-143856.mp4",
+      "ini": 11.8,
+      "fin": 12.55,
+      "dur": 0.6,
+      "texto": "Elige como quién entrar: él, Lucas o Sofía"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago-143856.mp4",
+      "ini": 13.3,
+      "fin": 14.85,
+      "dur": 2.3,
+      "texto": "Ve su cuota del mes"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago-143856.mp4",
+      "ini": 14.85,
+      "fin": 15.45,
+      "dur": 0.9,
+      "texto": "Y lo que le falta pagar a cada hijo"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago-143856.mp4",
+      "ini": 15.6,
+      "fin": 15.75,
+      "dur": 3.0,
+      "texto": "Y lo que le falta pagar a cada hijo"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago-143856.mp4",
+      "ini": 15.75,
+      "fin": 15.9,
+      "dur": 2.5,
+      "texto": "El descuento por hermanos ya está aplicado"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago-143856.mp4",
+      "ini": 15.9,
+      "fin": 17.3,
+      "dur": 1.2,
+      "texto": "Suma lo que quiere pagar"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago-143856.mp4",
+      "ini": 23.6,
+      "fin": 24.6,
+      "dur": 1.2,
+      "texto": "Suma lo que quiere pagar"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago-143856.mp4",
+      "ini": 27.0,
+      "fin": 28.5,
+      "dur": 1.7,
+      "texto": "Y lo paga todo junto con Mercado Pago"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago-143856.mp4",
+      "ini": 28.5,
+      "fin": 29.5,
+      "dur": 0.4,
+      "texto": "Y lo paga todo junto con Mercado Pago"
+    },
+    {
+      "tipo": "src",
+      "archivo": "familia-pago-143856.mp4",
+      "ini": 31.8,
+      "fin": 32.4,
+      "dur": 0.6,
+      "texto": "Y lo paga todo junto con Mercado Pago"
+    },
+    {
+      "tipo": "placa",
+      "dur": 4.4,
+      "lineas": [
+        "Sin cuentas aparte.",
+        "Sin transferencias sueltas.",
+        "Sin mandar comprobantes."
+      ]
+    },
+    {
+      "tipo": "placa",
+      "dur": 2.15,
+      "lineas": [
+        "El pago queda",
+        "registrado en el club."
+      ]
+    },
+    {
+      "tipo": "placa",
+      "dur": 1.8,
+      "lineas": [
+        "Probá la demo",
+        "con tu comisión."
+      ]
+    },
+    {
+      "tipo": "cierre",
+      "dur": 4.4
+    }
+  ],
+  "subtitulos": [
+    [
+      "00:00.000",
+      "00:03.700",
+      "En app club, una sola cuenta alcanza para toda la familia."
+    ],
+    [
+      "00:04.000",
+      "00:08.700",
+      "Martín entra con su usuario y elige como quién entrar: él, Lucas o Sofía."
+    ],
+    [
+      "00:09.050",
+      "00:15.100",
+      "En «Deudas y pagos» ve su cuota del mes y, debajo, lo que le falta pagar a cada hijo de la temporada de esquí."
+    ],
+    [
+      "00:15.400",
+      "00:17.600",
+      "El descuento por hermanos ya está aplicado."
+    ],
+    [
+      "00:17.900",
+      "00:22.750",
+      "Suma lo que quiere pagar y lo paga todo junto, en un solo paso, con Mercado Pago."
+    ],
+    [
+      "00:23.000",
+      "00:29.250",
+      "Sin cuentas aparte, sin transferencias sueltas y sin mandar comprobantes: el pago queda registrado en el club."
+    ],
+    [
+      "00:29.600",
+      "00:31.100",
+      "Probá la demo con tu comisión."
+    ],
+    [
+      "00:31.350",
+      "00:34.100",
+      "Más info en appclub.net.ar"
+    ]
+  ]
+}

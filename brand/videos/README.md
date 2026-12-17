@@ -29,7 +29,7 @@ El plan de todos los clips, con qué muestra cada uno y dónde se usa, está en 
 
 ## Voz
 
-- **Locutora argentina**, voz femenina, tono claro y cálido, ritmo tranquilo.
+- **Locutora argentina**, voz femenina, tono claro y cálido, ritmo tranquilo. En `familia-pago` se usó **Malena** (ElevenLabs, "Malena - Warm, Dynamic and Confident"): usar la misma en los próximos.
 - Generada en ElevenLabs (o grabada por una persona) a partir del guion, en mp3. El archivo se llama igual que el clip: `337-pago.mp3`.
 - Revisar que pronuncie bien "app club", "DNI" y "Mercado Pago".
 
@@ -59,7 +59,7 @@ El plan de todos los clips, con qué muestra cada uno y dónde se usa, está en 
    - `tramos`: en orden. Un tramo `src` es un pedazo de una grabación (`archivo`, `ini` y `fin` en segundos) que dura `dur` segundos en el video final, con su `texto`. La velocidad sale sola de esos números. Los otros dos tipos de tramo son `placa` (con sus `lineas`) y `cierre`.
    - La suma de `dur` tiene que coincidir con la voz y quedar entre 30 y 45 s. El cierre arranca cuando la voz dice "Más info en…".
    - `subtitulos`: las frases del guion con sus tiempos, para el `.vtt` del sitio.
-   - `recorte`: solo si se graba con otro celular. El de por defecto es el del POCO 7 Pro (1224×2712), sin la barra de estado ni la de navegación.
+   - `recorte`: solo si se graba con otro celular. El de por defecto es el del POCO 7 Pro (1224×2712), sin la barra de estado ni la de navegación. Si se graba por ADB (`screenrecord`), el video sale de 1220 de ancho: usar `[1220, 2470, 0, 110]`, como en `familia-pago`.
 4. Editar:
    ```bash
    pip install fonttools pillow
