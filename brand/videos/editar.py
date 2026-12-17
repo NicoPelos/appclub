@@ -33,6 +33,7 @@ MARGEN = 150                              # margen izquierdo del texto y derecho
 TEXTO_Y, ETIQUETA_Y, ETIQUETA_PLACA_Y, PIE_Y = 360, 300, 330, 960
 TAM_TEXTO, TAM_ETIQUETA, TAM_PLACA = 70, 30, 84
 CORTE_TEXTO = 22                          # caracteres por línea del texto en pantalla
+INTERLINEA = 110                          # distancia entre renglones de ese texto
 RECORTE_POCO = [1224, 2470, 0, 110]       # POCO 7 Pro: sin barra de estado ni de navegación
 
 
@@ -93,12 +94,19 @@ class Editor:
     def src(self, t, out):
         vel = (t['fin'] - t['ini']) / t['dur']
         cw, ch, cx, cy = t.get('recorte', self.c.get('recorte', RECORTE_POCO))
-        texto = self._txt(textwrap.fill(t['texto'], CORTE_TEXTO))
+        # Un drawtext por renglón: algunas versiones de ffmpeg dibujan el salto de línea como un cuadrado.
+        texto = ','.join(
+            f"drawtext=fontfile={self.f800}:textfile={self._txt(linea)}:fontsize={TAM_TEXTO}:fontcolor={TEXTO}:"
+            f"x={MARGEN}:y={TEXTO_Y + 52 + i * INTERLINEA}-max_glyph_a"
+            for i, linea in enumerate(textwrap.wrap(t['texto'], CORTE_TEXTO)))
+        # fps=60 antes de cortar: el celular graba con fps variable y con la pantalla quieta casi no
+        # hay cuadros; sin esto el tramo queda más corto que su frase y la voz se desfasa.
         fc = (
-            f"[0:v]trim={t['ini']}:{t['fin']},setpts=(PTS-STARTPTS)/{vel},fps={FPS},crop={cw}:{ch}:{cx}:{cy},"
+            f"[0:v]fps=60,trim={t['ini']}:{t['fin']},setpts=(PTS-STARTPTS)/{vel},fps={FPS},"
+            f"tpad=stop_mode=clone:stop_duration=1,crop={cw}:{ch}:{cx}:{cy},"
             f"scale={self.sw}:{self.sh},pad={ANCHO}:{ALTO}:{self.px + BISEL}:{self.py + BISEL}:color={FONDO}[v];"
             f"[v][1:v]overlay={self.px}:{self.py},{self._comunes()},"
-            f"drawtext=fontfile={self.f800}:textfile={texto}:fontsize={TAM_TEXTO}:fontcolor={TEXTO}:line_spacing=14:x={MARGEN}:y={TEXTO_Y},"
+            f"{texto},"
             f"trim=duration={t['dur']},format=yuv420p,setsar=1[out]"
         )
         run('-i', self.fuentes / t['archivo'], '-i', self.marco, '-filter_complex', fc, '-map', '[out]', '-an',
