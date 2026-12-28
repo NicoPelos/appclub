@@ -67,7 +67,21 @@ while IFS= read -r seg; do
 done <<<"$SEGS"
 
 # ---------- 2) escribir/borrar .env desde el shell ----------
-if grep -Eq '(>|\btee\b|\bsed[[:space:]]+-[a-zA-Z]*i|\brm\b|\bmv\b|\bcp\b|\btruncate\b)[^|;&]*(^|[[:space:]/=])\.env(\.local|\.[A-Za-z0-9_-]+\.local)?([[:space:]]|$)' <<<"$CLEAN"; then
+# Copiado de ekimed .claude/hooks/block-dangerous.sh @ 0cb4429 (NicoPelos/ekimed#171), #510
+# rm/mv/cp/tee/truncate/sed -i cuentan solo como comando: al principio de un
+# segmento (después de ; && || | &) o de $( ( { !  o backtick, con prefijos como
+# sudo, xargs, env, nohup o VAR=valor delante, o con ruta (/bin/rm). Como CLEAN
+# no tiene comillas, `ssh pi "rm .env"` llega como `ssh pi rm .env`: ssh <host>,
+# bash/sh -c, eval y docker exec <contenedor> también son prefijos. Así
+# `docker run --rm --env-file .env` no se confunde con `rm .env` (#170).
+ENV_RE='(^|[[:space:]/=])\.env(\.local|\.[A-Za-z0-9_-]+\.local)?([[:space:])`]|$)'
+INICIO='(^|&[[:space:]]|\$\(|\(|`|\{[[:space:]]|![[:space:]])[[:space:]]*'
+OPCS='([[:space:]]+-[^[:space:]]*([[:space:]]+[^-[:space:]][^[:space:]]*)?)*'   # opciones, cada una con su argumento opcional
+ARG='[[:space:]]+[^-[:space:]][^[:space:]]*'                                    # host o contenedor
+PREFIJO="(((sudo|doas|xargs|env|nohup|time|nice|ionice|command|exec|builtin|eval|(ba|z|da)?sh)$OPCS|(ssh|docker([[:space:]]+compose)?[[:space:]]+exec)$OPCS$ARG)[[:space:]]+|[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+)*"
+ESCRIBE='([^[:space:]]*/)?(rm|mv|cp|tee|truncate|sed([[:space:]]+[^[:space:]]+)*[[:space:]]+(-[a-zA-Z]*i[a-zA-Z]*|--in-place[^[:space:]]*))([[:space:]]|$)'
+if grep -Eq ">[^|;&]*$ENV_RE" <<<"$CLEAN" \
+   || grep -E "$INICIO$PREFIJO$ESCRIBE" <<<"$SEGS" | grep -Eq "$ENV_RE"; then
   deny "no se escribe ni se borra un .env desde el shell (tiene secretos). Pedile a Nico que lo cambie a mano."
 fi
 
@@ -80,7 +94,7 @@ if grep -Eq '(^|[[:space:]])ssh[[:space:]]' <<<"$CLEAN"; then
     deny "npm ci/install completo en la Raspi: solo con --omit=dev (backend). Los frontends se buildean en la PC."
   fi
   if grep -Eq 'docker([[:space:]]+compose|-compose)[[:space:]]+build' <<<"$CLEAN"; then
-    AFTER=$(sed -nE 's/.*docker([[:space:]]+compose|-compose)[[:space:]]+build([[:space:]]+(.*))?$/\3/p' <<<"$CLEAN" | sed -E 's/(&&|\|\||;|\|).*//')
+    AFTER=$(sed -nE 's/.*docker([[:space:]]+compose|-compose)[[:space:]]+build([[:space:]]+(.*))?$/\3/p' <<<"$CLEAN" | sed -E 's/(&&|\|\||;|\|).*//; s/[0-9&]*[<>]+&?[[:space:]]*[^[:space:]]*//g')
     svcs=0; bad=0
     for w in $AFTER; do case "$w" in -*) ;; *) svcs=$((svcs+1)); [ "$w" != "app" ] && bad=1 ;; esac; done
     if [ $svcs -eq 0 ] || [ $bad -eq 1 ]; then
